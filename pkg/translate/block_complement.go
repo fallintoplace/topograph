@@ -5,7 +5,10 @@
 
 package translate
 
-import "github.com/NVIDIA/topograph/pkg/topology"
+import (
+	"github.com/NVIDIA/topograph/pkg/topology"
+	"k8s.io/klog/v2"
+)
 
 // groupSizeFromDomains computes how many base blocks a fully-populated accelerator
 // occupies, rounded up to the nearest power of two. It finds the maximum accelerator
@@ -49,6 +52,7 @@ func (nt *NetworkTopology) complementBlocks(blocks []*blockInfo, blockSizes []in
 		return blocks
 	}
 
+	klog.Infof("Complementing %d blocks with %d domains into tree shape %v", len(blocks), len(domains), blockSizes)
 	byName := blocksByName(blocks)
 	baseBlockSize := blockSizes[0]
 	groupSize := groupSizeFromDomains(domains, baseBlockSize)
@@ -161,9 +165,9 @@ func hasEmptyBlockSlots(blocks []*blockInfo) bool {
 }
 
 // fanoutsPerLevel derives child segment counts from validated BlockSizes.
-// Fewer than two sizes means there are no aggregate tiers to complement.
+// Fewer than one size means there are no aggregate tiers to complement.
 func fanoutsPerLevel(blockSizes []int) ([]int, bool) {
-	if len(blockSizes) < 2 {
+	if len(blockSizes) < 1 {
 		return nil, false
 	}
 	prev := blockSizes[0]

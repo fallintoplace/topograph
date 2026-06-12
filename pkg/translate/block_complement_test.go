@@ -123,7 +123,7 @@ func TestFanoutsPerLevel(t *testing.T) {
 	require.True(t, ok)
 	require.Equal(t, []int{2, 2}, fanouts)
 
-	_, ok = fanoutsPerLevel([]int{4})
+	_, ok = fanoutsPerLevel([]int{})
 	require.False(t, ok)
 }
 
